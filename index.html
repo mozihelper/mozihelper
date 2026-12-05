@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр к КР: Units 7–9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный, без лишнего
+   IDEA: чистый лист — один экран, одно задание
+   PICTURE: карточка с вопросом в центре
+   COLOUR+TYPE: белый фон, тёмный текст, один синий акцент, зелёный/красный только для проверки; Manrope
+   LAYOUT: главная — список тем; тема — шапка, выбор упражнения, карточка; правило — выезжающая панель */
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f5f8;--ink:#171b26;--mut:#6b7280;--line:#e6e8ee;--blue:#2f5bea;--green:#15934f;--gbg:#eaf7ef;--red:#d93636;--rbg:#fdeeee}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{margin:0;font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* home */
+.home{padding:34px 0 60px}
+.home h1{font-size:clamp(26px,5vw,34px);font-weight:800}
+.home .sub{color:var(--mut);margin:6px 0 28px;font-size:15px}
+.grp{font-size:13px;font-weight:700;color:var(--mut);margin:26px 0 8px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;min-height:64px}
+.row:active{background:var(--soft)}
+.row .tx{flex:1}.row b{display:block;font-size:16px;font-weight:700}.row small{color:var(--mut);font-size:13px}
+.row .pg{font-size:13px;color:var(--mut);white-space:nowrap}
+.row .pg.full{color:var(--green);font-weight:700}
+.row .ar{color:#b6bcc8;font-size:20px}
+.ring{width:34px;height:34px;flex:none}
+</style>
+<style>
+/* topic */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.back{border:0;background:none;font-size:22px;width:40px;height:40px;border-radius:10px;margin-left:-8px}
+.back:active{background:var(--soft)}
+.top h2{flex:1;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rulebtn{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.pick{margin:18px 0 14px;position:relative}
+.pick select{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:12px 40px 12px 14px;font-size:15px;font-weight:600}
+.pick::after{content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.pick small{display:block;color:var(--mut);font-size:13px;margin:6px 2px 0}
+</style>
+<style>
+/* drill */
+.card{padding:4px 0 40px}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.bar{height:4px;background:var(--line);border-radius:2px;margin:8px 0 26px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.q{font-size:clamp(20px,4.6vw,24px);line-height:1.4;font-weight:500;margin:0 0 22px}
+.q .gap{display:inline-block;min-width:64px;border-bottom:2px solid var(--blue);transform:translateY(-3px)}
+.opts{display:grid;gap:10px}
+.opts button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:13px 16px;min-height:52px;text-align:left;font-size:16px;transition:border-color .15s}
+.opts button:hover{border-color:#b9c4e8}
+.opts button.good{border-color:var(--green);background:var(--gbg)}
+.opts button.bad{border-color:var(--red);background:var(--rbg)}
+form.inp{display:grid;gap:10px}
+form.inp input{border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;font-size:17px;min-height:52px;background:var(--bg)}
+form.inp input:focus{outline:none;border-color:var(--blue)}
+.go{border:0;background:var(--blue);color:#fff;border-radius:12px;min-height:50px;padding:0 20px;font-weight:700;font-size:16px}
+.go.ghost{background:var(--soft);color:var(--ink)}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:15px;display:none}
+.fb.ok{display:block;background:var(--gbg);color:#0e6a39}
+.fb.no{display:block;background:var(--rbg)}
+.fb.no b{color:var(--red)}
+.fb .go{width:100%;margin-top:12px}
+.done{text-align:center;padding:40px 0}
+.done .big{font-size:46px;line-height:1}
+.done h3{font-size:24px;margin:14px 0 6px}
+.done p{color:var(--mut);margin:0 0 22px}
+.done .btns{display:grid;gap:10px;max-width:360px;margin:auto}
+.hint{color:var(--mut);font-size:13px}
+</style>
+<style>
+/* drawer */
+.dim{position:fixed;inset:0;background:rgba(15,20,35,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.dim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);z-index:21;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px -20px rgba(0,0,0,.4)}
+.drawer{visibility:hidden}.drawer.on{transform:none;visibility:visible}
+.dh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px;flex:1}
+.tabs button{flex:1;border:0;background:none;border-radius:8px;padding:8px 6px;font-size:14px;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.x{border:0;background:var(--soft);width:40px;height:40px;border-radius:10px;font-size:18px}
+.db{overflow:auto;padding:16px 18px 40px;font-size:15px}
+.db table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px}
+.db td,.db th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.db th{color:var(--mut);font-weight:600}
+.db h3{font-size:17px;margin:18px 0 8px}
+.db ol{padding-left:20px}.db li{margin-bottom:10px}
+.ex{font-style:italic;color:var(--blue)}
+.warn{background:var(--rbg);border-radius:10px;padding:10px 14px;margin:12px 0}
+.vh{font-weight:700;color:var(--blue);margin:16px 0 4px}
+.vl{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.vl span:last-child{color:var(--mut);text-align:right}
+/* essay page */
+.page{padding:20px 0 60px}
+.page details{border:1px solid var(--line);border-radius:12px;padding:2px 16px;margin-bottom:12px}
+.page summary{cursor:pointer;font-weight:700;padding:14px 0}
+.page table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 14px}
+.page td,.page th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.page h2{font-size:22px;margin:4px 0 14px}
+.essay{background:var(--soft);border-radius:10px;padding:14px 16px;line-height:1.7}
+.essay mark{background:#fff1a8;padding:0 2px}
+</style>
+<div id="app"></div>
+<div class="dim" id="dim"></div>
+<aside class="drawer" id="drawer"><div class="dh"><div class="tabs" id="tabs"></div><button class="x" id="x" aria-label="Закрыть">✕</button></div><div class="db" id="db"></div></aside>
+<script>
+{
+const R=(q,o,a,x)=>({q,o,a,x});            // multiple choice
+const I=(q,a,x)=>({q,a:[].concat(a),x});    // input
+const A=["a","an","the","—"];
+
+const S=[
+{id:"modals",t:"7.1 Modals",
+th:`<p>Модальные глаголы + <b>инфинитив без to</b> (кроме <i>have to</i>). Форма не меняется: <span class="ex">he can</span>, не «he cans».</p>
+<table><tr><th>Глагол</th><th>Значение</th><th>Пример</th></tr>
+<tr><td><b>can / can't</b></td><td>умею / могу (способность, возможность сейчас)</td><td class="ex">I can't ski. We can ask him.</td></tr>
+<tr><td><b>could</b></td><td>возможно, вероятно (в будущем)</td><td class="ex">Your work could be useful later on.</td></tr>
+<tr><td><b>should / shouldn't</b></td><td>совет: стоит / не стоит</td><td class="ex">We shouldn't wait any longer.</td></tr>
+<tr><td><b>have to</b></td><td>обязательно — <b>общее правило, внешнее требование</b> (закон, правила)</td><td class="ex">It has to be strong enough to carry eight people.</td></tr>
+<tr><td><b>must</b></td><td>обязательно — <b>моё личное мнение</b>, «я считаю, это важно»</td><td class="ex">I feel that we must make the design more modern.</td></tr>
+<tr><td><b>don't have to</b></td><td><b>не нужно</b>, нет необходимости (можно, но не обязательно)</td><td class="ex">It doesn't have to be made of metal.</td></tr>
+<tr><td><b>mustn't</b></td><td><b>нельзя</b>, важно НЕ делать</td><td class="ex">We mustn't forget to tell them.</td></tr></table>
+<div class="warn"><b>Главная ловушка:</b> don't have to ≠ mustn't. «Не обязан» против «запрещено». Ещё: после модального — без to: <s>might to be</s> → might be; <s>don't mustn't</s> → mustn't.</div>`,
+sets:[
+{n:"Ex. 7, p.73: выбери модальный",items:[
+R("This material ___ be used as it harms people's health.",["doesn't have to","mustn't"],"mustn't","Вредит здоровью → использовать НЕЛЬЗЯ = mustn't. Doesn't have to = «не обязательно»."),
+R("This material isn't strong enough. It ___ break under pressure.",["must","could"],"could","Возможность в будущем → could."),
+R("We ___ change the design, but I'm not sure that's the answer.",["must","could"],"could","«Не уверен» → только возможность: could."),
+R("We have a problem with the design but it ___ be difficult to resolve.",["doesn't have to","shouldn't"],"shouldn't","Shouldn't здесь = «вряд ли должно быть трудно» (ожидание)."),
+R("We ___ be more innovative or we will go out of business.",["must","could"],"must","Необходимость, личная оценка важности → must."),
+R("We ___ change the shape of the model so that it meets government regulations.",["could","have to"],"have to","Внешнее правило (government regulations) → have to."),
+R("We ___ hire that designer. She's the best in the business.",["can","must"],"must","Сильное личное мнение «обязательно надо» → must.")]},
+{n:"Ex. 6, p.73: что значит модальный?",items:[
+R("We can't use steel. =",["We are not able to use steel","It is not necessary to use steel","It is advisable not to use steel"],"We are not able to use steel","can't = не можем (нет способности/возможности)."),
+R("We should make it in just three colours. =",["It is advisable to…","It is essential (a rule) to…","It is possible that…"],"It is advisable to…","should = совет."),
+R("It must be cheap if we want to be competitive. =",["It is necessary/important (personal opinion)","It is a general rule","It is not necessary"],"It is necessary/important (personal opinion)","must = важно по мнению говорящего."),
+R("It doesn't have to be very different. =",["It is not necessary to…","It is necessary not to…"],"It is not necessary to…","don't have to = не обязательно."),
+R("It has to be safe because the regulations are very strict now. =",["It is essential (a general rule)","It is advisable","It is possible"],"It is essential (a general rule)","have to = правило/требование."),
+R("We really mustn't miss this opportunity. =",["It is necessary not to…","It is not necessary to…"],"It is necessary not to…","mustn't = нельзя."),
+R("I can do some designs before we meet again. =",["It is possible for me to…","It is advisable for me to…"],"It is possible for me to…","can = могу, есть возможность."),
+R("The chair could be useful for all kinds of people. =",["It is possible/likely that…","It is essential that…"],"It is possible/likely that…","could = возможно."),
+R("We could launch it just before the summer. =",["It is possible/likely that…","It is necessary not to…"],"It is possible/likely that…","could = возможный вариант."),
+R("…we shouldn't launch until we're really ready. =",["It is advisable not to…","It is not necessary to…"],"It is advisable not to…","shouldn't = совет не делать.")]},
+{n:"Дополнительно: модальные в контексте дизайна",items:[
+I("Visitors ___ touch the exhibits. It's forbidden.","mustn't","Запрет → mustn't."),
+I("The chair ___ be made of wood. Plastic is fine too.",["doesn't have to"],"Не обязательно → doesn't have to."),
+I("All toys ___ pass safety tests. It's the law.","have to","Закон → have to."),
+I("I think you ___ use brighter colours — it looks boring.","should","Совет → should."),
+I("I ___ draw at all, so I never design anything myself.","can't","Не умею → can't."),
+I("This idea ___ work, but we need to test it first.",["could","might"],"Возможность → could."),
+I("I really ___ finish this design tonight — I promised my boss.","must","Личная необходимость → must."),
+I("You ___ pay to enter the museum on Sundays. It's free.",["don't have to"],"Бесплатно → не обязательно платить."),
+I("Designers ___ always think about the user. (совет)","should","Совет → should."),
+I("A good product ___ be simple and functional. (моё мнение: это важно)","must","Личное мнение → must."),
+R("Which is correct?",["She cans speak French.","She can speak French."],"She can speak French.","Модальный не меняется по лицам."),
+R("Which is correct?",["We must to go now.","We must go now."],"We must go now.","После must без to."),
+R("Which is correct?",["Does he have to wear a uniform?","Does he must wear a uniform?"],"Does he have to wear a uniform?","Вопрос с have to — через do/does."),
+R("Yesterday I ___ stay at work until 9 p.m.",["must","had to"],"had to","Прошедшее от must/have to → had to.")]},
+{n:"Extra practice 3, p.147: впиши модальный",items:[
+I("You ___ do that now — we'll have time tomorrow.","don't have to","Время будет завтра → сейчас НЕ обязательно: don't have to."),
+I("You ___ speak to her like that — she's very sensitive.","shouldn't","Совет «не стоит» → shouldn't."),
+I("Don't forget that you ___ buy a ticket before you get on the train.","have to","Правило транспорта → have to."),
+I("I ___ start working harder or I'll fail the exams.","must","Личное решение «я должен» → must."),
+I("This ___ be the right way. Let's stop and ask someone.","can't","Уверен, что это НЕ так → can't (дедукция)."),
+I("Our new secretary ___ speak two foreign languages — she's really clever.","can","Умение → can."),
+I("He's not answering the phone — he ___ be out somewhere.","must","Уверен, что правда → must (дедукция)."),
+I("Take something to read — there ___ be delays at the airport.",["could","might"],"Возможно → could.")]},
+{n:"Extra practice 1, p.147: перефразируй",items:[
+I("Sorry but I'm unable to help you. → Sorry but I ___ you with this.",["can't help","cannot help"],"unable = can't."),
+I("I think it's important that we make it stronger. → We ___ it stronger.",["must make"],"Важно по моему мнению → must make."),
+I("Is it possible for you to come with us tonight? → ___ with us tonight?",["can you come","could you come"],"Can you come…?"),
+I("It isn't necessary to ask for his permission. → You don't ___ for his permission.",["have to ask"],"don't have to ask."),
+I("I'm able to use steel in this design. → I ___ in this design.",["can use steel"],"able = can."),
+I("I'd advise you not to bother him until after lunch. → You ___ him until after lunch.",["shouldn't bother"],"advise not → shouldn't."),
+I("Keep that wood. It's likely to be useful later. → It ___ later.",["could be useful","might be useful"],"likely → could be."),
+I("The new law says it's essential that you use recyclable products. → You ___ recyclable products.",["have to use"],"Закон = внешнее правило → have to use.")]},
+{n:"Ловушки: must / mustn't / don't have to",items:[
+R("You ___ smoke in the hospital. It's forbidden.",["mustn't","don't have to"],"mustn't","Запрещено → mustn't."),
+R("Tomorrow is Sunday, so I ___ get up early.",["mustn't","don't have to"],"don't have to","Нет необходимости → don't have to."),
+R("Students ___ wear a uniform at this school. It's the rule.",["have to","should"],"have to","Правило школы → have to."),
+R("You look tired. You ___ go to bed earlier.",["should","have to"],"should","Совет → should."),
+R("It ___ be expensive. A cheap one is fine.",["mustn't","doesn't have to"],"doesn't have to","Дешёвый тоже подходит → не обязательно дорогой."),
+R("Choose the correct sentence:",["It might to be true.","It might be true."],"It might be true.","После модального — без to (Review, Language check)."),
+R("Choose the correct sentence:",["We really don't mustn't miss the flight.","We really mustn't miss the flight."],"We really mustn't miss the flight.","Лишнее don't (Review, p.101)."),
+R("She ___ speak three languages when she was five.",["could","can"],"could","Способность в прошлом → could.")]}
+]},
+{id:"deduction",t:"7.2 Deduction",
+th:`<p>Догадки о <b>настоящем</b> на основе фактов. Модальный + <b>be</b> / + <b>be + -ing</b>.</p>
+<table><tr><th>Уверенность</th><th>Модальный</th><th>Пример</th></tr>
+<tr><td>100% ДА</td><td><b>must</b></td><td class="ex">The door is open, so Michael must be home.</td></tr>
+<tr><td>50% возможно</td><td><b>might / could / may</b></td><td class="ex">The package might be from David.</td></tr>
+<tr><td>100% НЕТ</td><td><b>can't</b></td><td class="ex">This painting can't be by Rembrandt. It's too modern.</td></tr></table>
+<div class="warn">Противоположность <b>must be</b> в догадках — <b>can't be</b>, а НЕ mustn't be!<br>Продолженная форма: <span class="ex">He must be feeling better. You must be joking!</span></div>`,
+sets:[
+{n:"Ex. 4b, p.75: значение",items:[
+R("It can't be true. =",["I think this is possible","I'm certain this is true","I'm certain this is not true"],"I'm certain this is not true","can't = уверен, что НЕТ."),
+R("It might/could be true. =",["I think this is possible","I'm certain this is true","I'm certain this is not true"],"I think this is possible","might/could = возможно."),
+R("It must be true. =",["I think this is possible","I'm certain this is true","I'm certain this is not true"],"I'm certain this is true","must = уверен, что ДА."),
+R("The opposite of «must be» (deduction) is…",["mustn't be","can't be","don't have to be"],"can't be","В дедукции отрицание must — can't.")]},
+{n:"Ex. 5, p.75: перепиши с must / can't / might",items:[
+I("Raymond Loewy is definitely one of the most influential designers. → Raymond Loewy ___ one of the most influential designers.","must be","definitely → must be."),
+I("I'm sure this design is by Armani. → This design ___ by Armani.","must be","I'm sure → must be."),
+I("I'm sure this painting is not by Leonardo. → This painting ___ by Leonardo.",["can't be","cannot be"],"sure … not → can't be."),
+I("Maybe this painting is by Picasso, but I'm not sure. → This painting ___ by Picasso.",["might be","could be","may be"],"maybe → might/could be."),
+I("I'm sure they aren't promoting it very well. → They ___ promoting it very well.",["can't be","cannot be"],"Уверен, что нет + процесс → can't be + -ing."),
+I("People are not sure if it is a Loewy design. → It ___ a Loewy design.",["might be","could be","may be"],"not sure → might be."),
+I("I'm sure that designer is working very hard. → That designer ___ working very hard.","must be","sure + процесс → must be working.")]},
+{n:"Extra practice 2, p.147: реакция",items:[
+R("«I heard that it never rains in England.» →",["You must be joking! It never stopped when I was there.","He must be feeling better."],"You must be joking! It never stopped when I was there.","Уверен, что собеседник шутит."),
+R("«My son is eating again now.» →",["He must be feeling better.","He can't be coming."],"He must be feeling better.","Ест → наверняка лучше."),
+R("«The front door is open.» →",["My flatmate must be home.","That can't be true."],"My flatmate must be home.","Дверь открыта → точно дома."),
+R("«He said he'd be here by nine at the latest. It's midnight now.» →",["He can't be coming.","He must be coming."],"He can't be coming.","Уже полночь → точно не придёт."),
+R("«I saw them buying an engagement ring together.» →",["So what they say about them must be true.","That can't be true."],"So what they say about them must be true.","Факт подтверждает слух → must."),
+R("«This tiny plastic pen cost over €200.» →",["That can't be true. It's only plastic.","He must be feeling better."],"That can't be true. It's only plastic.","Невероятно → can't.")]},
+{n:"Смешанная практика",items:[
+R("She's got a Ferrari and a yacht. She ___ be rich.",["must","can't","might"],"must","Факты → уверен ДА."),
+R("He only left five minutes ago. He ___ be home already — it's an hour's drive.",["must","can't","might"],"can't","Невозможно → can't."),
+R("I don't know where Anna is. She ___ be in the library.",["must","can't","might"],"might","Не знаю → возможно."),
+R("You've been travelling all day. You ___ be tired.",["must","can't","could"],"must","Логичный вывод → must."),
+R("That ___ be Tom on the phone — he's sitting right here!",["must","can't","might"],"can't","Он рядом → не может быть он."),
+R("Listen! Someone ___ in the next room.",["must be singing","must sing","can sing"],"must be singing","Процесс сейчас → must be + -ing."),
+R("Take an umbrella. It ___ rain later.",["could","must","can't"],"could","Просто возможность → could."),
+R("This ___ be the right answer — all the others are wrong.",["must","can't","might"],"must","Других вариантов нет → must.")]},
+{n:"Дополнительно: впиши must / might / can't",items:[
+I("He's wearing a suit and tie. He ___ be going to an interview. (уверен)","must","must be + -ing."),
+I("She's just eaten a huge pizza. She ___ be hungry.",["can't","cannot"],"Точно не голодна → can't."),
+I("Where's Mark? — I'm not sure. He ___ be at the gym.",["might","could","may"],"Не уверен → might."),
+I("This bag costs €5. It ___ be real leather.",["can't","cannot"],"Слишком дёшево → can't."),
+I("The lights are off. They ___ be asleep.","must","Вывод → must."),
+I("You've worked for 12 hours! You ___ be exhausted.","must","must."),
+I("That chair looks really old. It ___ be from the 1960s, I'm not sure.",["might","could","may"],"Не уверен → might/could."),
+I("The phone is ringing. It ___ be Sam — he never calls this late. Maybe it's Kate.",["can't","cannot"],"Точно не Сэм → can't."),
+I("Everyone is laughing. The film ___ be very funny.","must","must."),
+I("He ___ be telling the truth — I saw him there myself. (уверен, что врёт)",["can't","cannot"],"Уверен, что нет → can't be telling.")]}
+]},
+{id:"defining",t:"8.1 Defining relative",
+th:`<p><b>Определительные придаточные</b> — нужны, чтобы понять, <i>о ком/чём</i> речь. Без них смысл теряется. <b>Запятых нет.</b></p>
+<table><tr><th>Слово</th><th>Для чего</th><th>Пример</th></tr>
+<tr><td><b>who</b></td><td>люди</td><td class="ex">That's the man who helped me.</td></tr>
+<tr><td><b>which</b></td><td>вещи, идеи</td><td class="ex">the restaurant which you recommended</td></tr>
+<tr><td><b>that</b></td><td>люди, вещи, идеи (вместо who/which)</td><td class="ex">the book that I was looking for</td></tr>
+<tr><td><b>whose</b></td><td>чей (принадлежность)</td><td class="ex">the teacher whose students get the best grades</td></tr>
+<tr><td><b>where</b></td><td>место</td><td class="ex">the university where he studied</td></tr>
+<tr><td><b>when</b></td><td>время</td><td class="ex">the day when we first met</td></tr></table>
+<p><b>Можно выбросить who/which/that</b>, если это <b>дополнение</b> (после него идёт новое подлежащее): <span class="ex">the film (that) we saw</span>. Нельзя, если это <b>подлежащее</b> (после него сразу глагол): <span class="ex">the people who live next door</span>.</p>
+<div class="warn">Не повторяй существительное/местоимение: <s>the man who he helped me</s>, <s>a room that children can use it</s>.<br>С where не ставь предлог: <s>the house where I was born in</s>.</div>`,
+sets:[
+{n:"Extra practice 1, p.149: впиши (— если можно опустить)",items:[
+I("He's the person ___ I told you about.",["—","-","who","that"],"Дополнение (дальше I) → можно опустить; who/that тоже верно."),
+I("Is this the place ___ you grew up?","where","Место → where."),
+I("She's the one ___ sister goes to the same class as us.","whose","Чья сестра → whose."),
+I("Do you remember the day ___ we went there all together?",["when","that"],"Время → when."),
+I("Is this the book ___ we need to buy?",["—","-","which","that"],"Дополнение → можно опустить."),
+I("Do you still remember the first house ___ you lived in?",["—","-","which","that"],"Дополнение (предлог in в конце) → можно опустить."),
+I("We need to hire someone ___ can really help the business grow.",["who","that"],"Подлежащее (дальше сразу can) → нельзя опустить: who."),
+I("It's the story of a man ___ life changes forever.","whose","Чья жизнь → whose.")]},
+{n:"Ex. 7, p.83: определения",items:[
+R("A professor is someone ___ has the highest rank of the teachers in a department.",["who","which","where"],"who","Человек → who."),
+R("A university is an institution ___ students study for degrees.",["which","where","whose"],"where","Место, где учатся → where."),
+R("A thesis is a long piece of writing ___ you do as part of a university degree.",["which","who","where"],"which","Вещь → which/that."),
+R("A seminar is a class ___ the teacher and students discuss a particular topic.",["where","which","who"],"where","Где (в рамках которого) обсуждают → where."),
+R("An academic is someone ___ teaches and does research.",["who","whose","which"],"who","Человек-подлежащее → who."),
+R("A vacation is a period of the year ___ universities are officially closed.",["where","when","which"],"when","Время → when.")]},
+{n:"Ex. 8b, p.83: можно ли опустить?",items:[
+R("Students WHO enter university may face problems.",["Можно опустить","Нельзя"],"Нельзя","who — подлежащее (дальше глагол enter)."),
+R("Is your degree worth the paper THAT it is written on?",["Можно опустить","Нельзя"],"Можно опустить","Дальше it — новое подлежащее."),
+R("There are tutors WHO you can phone.",["Можно опустить","Нельзя"],"Можно опустить","Дальше you."),
+R("The university WHICH I go to is very good.",["Можно опустить","Нельзя"],"Можно опустить","Дальше I."),
+R("People WHO have degrees have a better chance.",["Можно опустить","Нельзя"],"Нельзя","Дальше сразу have.")]},
+{n:"Extra practice 2, p.149: соедини",items:[
+I("The school gets good results. I studied there. → The school ___ I studied gets good results.","where","Место → where."),
+I("The people are friendly. They live next door. → The people ___ live next door are friendly.",["who","that"],"Люди-подлежащее → who."),
+I("The girl works at the library. She was at the meeting. → The girl ___ works at the library was at the meeting.",["who","that"],"who."),
+I("This is the station. I met John there. → This is the station ___ I met John.","where","Место."),
+I("The idea is a good one. You suggested it yesterday. → The idea ___ you suggested yesterday is a good one.",["which","that","—","-"],"Дополнение: which/that или ничего."),
+I("I bought the band's CD. They're playing tonight. → The band ___ CD I bought last week are playing tonight.","whose","Чей диск → whose.")]},
+{n:"Найди ошибку",items:[
+R("Choose the correct sentence:",["This is a room that children can use it at lunchtime.","This is a room that children can use at lunchtime."],"This is a room that children can use at lunchtime.","Лишнее it (Review p.101)."),
+R("Choose the correct sentence:",["A vacation is a period that when you get a break.","A vacation is a period when you get a break."],"A vacation is a period when you get a break.","Лишнее that."),
+R("Choose the correct sentence:",["That's the house where I was born in.","That's the house where I was born."],"That's the house where I was born.","С where предлог не нужен."),
+R("Choose the correct sentence:",["That's the man who he helped me.","That's the man who helped me."],"That's the man who helped me.","Не повторяем he.")]},
+{n:"Ex. 9, p.83: Call my bluff (определения)",items:[
+R("an ammeter: an instrument ___ is used to measure electric currents",["which","who","where"],"which","Вещь → which."),
+R("an amoeba: a very small creature ___ only has one cell",["that","who","whose"],"that","Существо-вещь → that/which."),
+R("a stable: a building ___ horses are kept",["which","where","when"],"where","Место → where."),
+R("a widow: a woman ___ husband has died",["who","whose","which"],"whose","Её муж → whose."),
+R("a lecturer: someone ___ gives talks at a university",["who","which","where"],"who","Человек → who."),
+R("a library: a place ___ you can borrow books",["which","where","whose"],"where","Место → where."),
+R("a deadline: the time ___ you must finish something",["when","where","who"],"when","Время → when."),
+R("a dictionary: a book ___ explains the meaning of words",["who","which","whose"],"which","Вещь → which.")]},
+{n:"Дополнительно: защищай слова Unit 8",items:[
+I("A graduate is a person ___ has finished university.",["who","that"],"who."),
+I("A tutor is a teacher ___ you can ask for help.",["who","that","—","-"],"Дополнение → можно опустить."),
+I("Distance learning is a way of studying ___ you don't go to classes.","where","«где/при котором» → where."),
+I("A dormitory is a building ___ students live.","where","Место."),
+I("2010 was the year ___ I started school.","when","Время."),
+I("That's the student ___ essay won the prize.","whose","Чьё эссе."),
+I("The course ___ I'm doing now is very difficult.",["which","that","—","-"],"Дополнение."),
+I("Teachers ___ explain things clearly are rare.",["who","that"],"Подлежащее → нельзя опустить."),
+I("I've lost the pen ___ my mum gave me.",["which","that","—","-"],"Дополнение."),
+I("Is there a shop near here ___ sells stationery?",["which","that"],"Подлежащее → which/that.")]}
+]},
+{id:"nondef",t:"8.2 Non-defining relative",
+th:`<p><b>Неопределительные придаточные</b> дают <b>дополнительную</b> информацию; без неё всё равно понятно, о ком речь.</p>
+<p class="ex">Maria Montessori, who was an Italian educationalist, developed the Montessori method.</p>
+<table><tr><th>Правило</th><th></th></tr>
+<tr><td>Запятые</td><td><b>обязательно</b> до и после (или до точки)</td></tr>
+<tr><td>that</td><td><b>НЕЛЬЗЯ</b> — только who, which, whose, where, when</td></tr>
+<tr><td>Опустить местоимение</td><td><b>нельзя</b></td></tr>
+<tr><td>which про всё предложение</td><td class="ex">We visited Rome, which we thought was beautiful.</td></tr></table>
+<div class="warn">Как отличить: если впереди <b>имя собственное</b> (Oxford, John, Maria Montessori) или единственный объект (my mother, the President) — почти всегда non-defining, нужны запятые.</div>`,
+sets:[
+{n:"Extra practice 3, p.149: исправь ошибку",items:[
+R("Choose the correct sentence:",["Maria Montessori who was an Italian educationalist, developed the method.","Maria Montessori, who was an Italian educationalist, developed the method."],"Maria Montessori, who was an Italian educationalist, developed the method.","Запятая и в начале, и в конце."),
+R("Choose the correct sentence:",["This course, that is run by Professor Jones, is my favourite.","This course, which is run by Professor Jones, is my favourite."],"This course, which is run by Professor Jones, is my favourite.","В non-defining нельзя that."),
+R("Choose the correct sentence:",["His theory, whose is really nothing new, says…","His theory, which is really nothing new, says…"],"His theory, which is really nothing new, says…","Вещь-подлежащее → which, не whose."),
+R("Choose the correct sentence:",["The university, which was founded in 1803 is the most famous.","The university, which was founded in 1803, is the most famous."],"The university, which was founded in 1803, is the most famous.","Нужна закрывающая запятая."),
+R("Choose the correct sentence:",["The Prime Minister, who he was a student here, is visiting.","The Prime Minister, who was a student here, is visiting."],"The Prime Minister, who was a student here, is visiting.","Лишнее he."),
+R("Choose the correct sentence:",["The manager, who we spoke to her yesterday, gave us wrong information.","The manager, who we spoke to yesterday, gave us wrong information."],"The manager, who we spoke to yesterday, gave us wrong information.","Лишнее her."),
+R("Choose the correct sentence:",["I gave the book to my friend John, which always likes new authors.","I gave the book to my friend John, who always likes new authors."],"I gave the book to my friend John, who always likes new authors.","Человек → who."),
+R("Choose the correct sentence:",["They want to knock down King's Hospital, where I was born in.","They want to knock down King's Hospital, where I was born."],"They want to knock down King's Hospital, where I was born.","С where без in.")]},
+{n:"Ex. 6, p.85: соедини предложения",items:[
+I("Last month I went back to Oxford. I studied history there. → Last month I went back to Oxford, ___ I studied history.","where","Место → where."),
+I("Annie Costello became President of the NUS. Her opinions have always been highly regarded. → Annie Costello, ___ opinions have always been highly regarded, became President.","whose","Её мнения → whose."),
+I("There are 36,000 students at the University of Manchester. It's the biggest university in the UK. → …the University of Manchester, ___ is the biggest university in the UK.","which","Вещь, не that → which."),
+I("Aristotle wrote books on many subjects. He studied under Plato. → Aristotle, ___ studied under Plato, wrote books on many subjects.","who","Человек → who."),
+I("Hilary studied politics at Harvard. She has just been offered a professorship there. → Hilary studied politics at Harvard, ___ she has just been offered a professorship.","where","Место → where.")]},
+{n:"Defining или non-defining? Запятые",items:[
+R("Oxford University ___ has been the target of government attacks ___ will not give the PM a degree.",["без запятых","с запятыми: , which … ,"],"с запятыми: , which … ,","Имя собственное → non-defining (Ex.5 p.85)."),
+R("John F Kennedy went to Harvard University ___ is the oldest institution in the US.",["…University which is…","…University, which is…"],"…University, which is…","Доп. информация → запятая."),
+R("People ___ have degrees have a better chance at interview.",["People who have degrees…","People, who have degrees, …"],"People who have degrees…","Определяет, каких людей → без запятых."),
+R("My mother ___ lives in Kazan ___ is a doctor.",["My mother who lives in Kazan is…","My mother, who lives in Kazan, is…"],"My mother, who lives in Kazan, is…","Мама одна → non-defining."),
+R("Можно ли сказать: «Heidelberg University, that was founded in 1386, has a prison»?",["Да","Нет, нужно which"],"Нет, нужно which","В non-defining нельзя that."),
+R("He passed all his exams, ___ surprised everyone.",["which","what","that"],"which","which относится ко всему предложению."),
+R("Rousseau, ___ was born in 1712, set out his views in «Emile».",["who","which","whose"],"who","Человек → who."),
+R("The Kumon method was developed by Toru Kumon, ___ graduated from Osaka University.",["who","that","which"],"who","После запятой — не that.")]},
+{n:"Ex. 5, p.85: расставь запятые",items:[
+R("Где запятые?",["Jean-Jacques Rousseau, who was born in 1712, set out his views in Emile.","Jean-Jacques Rousseau who was born in 1712 set out his views in Emile.","Jean-Jacques Rousseau, who was born in 1712 set out his views in Emile."],"Jean-Jacques Rousseau, who was born in 1712, set out his views in Emile.","Имя → запятые с двух сторон."),
+R("Где запятые?",["The Kumon method was developed by Toru Kumon who graduated from Osaka University.","The Kumon method was developed by Toru Kumon, who graduated from Osaka University."],"The Kumon method was developed by Toru Kumon, who graduated from Osaka University.","Придаточное в конце → одна запятая."),
+R("Где запятые?",["Oxford's Bodleian library, which is one of the oldest libraries in Europe, was founded in 1320.","Oxford's Bodleian library which is one of the oldest libraries in Europe was founded in 1320."],"Oxford's Bodleian library, which is one of the oldest libraries in Europe, was founded in 1320.","Две запятые."),
+R("Где запятые?",["Heidelberg University which was founded in 1386 has its own student prison.","Heidelberg University, which was founded in 1386, has its own student prison."],"Heidelberg University, which was founded in 1386, has its own student prison.","Две запятые.")]},
+{n:"Ex. 7b, p.85 + дополнительно: составь предложение",items:[
+I("Oxford University, ___ is the oldest university in the English-speaking world, allowed women to graduate in 1920.","which","Пример из учебника."),
+I("Lomonosov Moscow State University, ___ was founded in 1755, is the largest university in Russia.","which","which."),
+I("St Petersburg, ___ I study, is a beautiful city.","where","Место."),
+I("My English teacher, ___ is from London, is very strict.","who","Человек."),
+I("Yale University, ___ library is famous, is in the USA.","whose","Чья библиотека."),
+I("I passed the exam, ___ was a big surprise.","which","Про всё предложение → which."),
+I("In 2025, ___ I finished school, I moved to St Petersburg.","when","Время."),
+I("My best friend, ___ I've known for ten years, studies law.","who","Нельзя опустить в non-defining!"),
+I("Cambridge, ___ is famous for its university, is near London.","which","which."),
+I("Professor Smith, ___ lectures are always boring, is leaving.","whose","Чьи лекции.")]}
+]},
+{id:"passive",t:"9.1 Passive",
+th:`<p>Пассив = <b>be</b> (в нужном времени) + <b>3-я форма (V3 / past participle)</b>. Используем, когда неважно/неизвестно, <i>кто</i> делает, или чтобы начать с уже известной информации. Деятель — через <b>by</b>.</p>
+<table><tr><th>Время</th><th>Формула</th><th>Пример</th></tr>
+<tr><td>Present Simple</td><td>am/is/are + V3</td><td class="ex">The Earth is struck.</td></tr>
+<tr><td>Past Simple</td><td>was/were + V3</td><td class="ex">Meteorites were discovered.</td></tr>
+<tr><td>Present Perfect</td><td>has/have <b>been</b> + V3</td><td class="ex">The theory hasn't been agreed on.</td></tr>
+<tr><td>Future</td><td>will <b>be</b> + V3</td><td class="ex">Mars will be explored.</td></tr>
+<tr><td>Modal</td><td>can/must/should <b>be</b> + V3</td><td class="ex">The rock must be destroyed.</td></tr></table>
+<p><b>Как переделать:</b> Astronauts fly <u>the shuttle</u> → <u>The shuttle</u> is flown (by astronauts). Время глагола сохраняется — меняется только be.</p>
+<div class="warn">by + деятель убираем, если он очевиден или неважен (by people, by her employer, by the judge).<br>Ошибки: <s>was first be seen</s> → was first seen; <s>will has be used</s> → will be used.</div>`,
+sets:[
+{n:"Extra practice 1, p.151: актив → пассив",items:[
+I("Astronauts fly the shuttle into space. → The shuttle ___ into space.","is flown","Present Simple: is + V3 (fly–flew–flown)."),
+I("Scientists did the tests yesterday. → The tests ___ yesterday.","were done","Past Simple, мн.ч.: were + done."),
+I("The company has launched the new brand. → The new brand ___.","has been launched","Present Perfect: has been + V3."),
+I("They haven't answered our questions. → Our questions ___.",["haven't been answered"],"have not been + V3."),
+I("Engineers built the new plane in Seattle. → The new plane ___ in Seattle.","was built","Past Simple: was built."),
+I("You can play tennis in the morning. → Tennis ___ in the morning.","can be played","Modal: can be + V3."),
+I("The President has announced a new policy. → A new policy ___.","has been announced","has been + V3."),
+I("We fire the rockets from mission control. → The rockets ___ from mission control.","are fired","Present Simple мн.ч.: are + V3.")]},
+{n:"Ex. 7a, p.93: email (Present Perfect active/passive)",items:[
+I("Our company ___ (invest) a lot of money in the X3000 engine.","has invested","Компания сама вложила → актив."),
+I("Tests on the new engine ___ (finally/complete).","have finally been completed","Тесты кто-то завершил → пассив; finally после have."),
+I("Unfortunately, the results ___ (show) to be invalid.","have been shown","Пассив."),
+I("This ___ (happen) for a number of reasons.","has happened","happen не бывает в пассиве."),
+I("The Head of Research ___ (suspend).","has been suspended","Его отстранили → пассив."),
+I("Funding for research next year ___ (not/approve).",["hasn't been approved"],"Пассив + not."),
+I("For these reasons, the research ___ (not/publish).",["hasn't been published"],"Пассив + not."),
+I("The Head of Engineering ___ (ask) me to organise a meeting.","has asked","Он сам попросил → актив."),
+I("He ___ (arrange) for a new series of tests.","has arranged","Актив."),
+I("You ___ (all/invest) a lot of effort in this project.","have all invested","Актив; all после have.")]},
+{n:"Extra practice 2, p.151: убрать by…?",items:[
+R("She was sacked by her employer yesterday.",["Убрать by…","Оставить"],"Убрать by…","Очевидно, кто увольняет."),
+R("It was announced by the Prime Minister today that he would resign.",["Убрать by…","Оставить"],"Оставить","Важно, кто объявил."),
+R("The Earth has been hit by an asteroid.",["Убрать by…","Оставить"],"Оставить","Ключевая информация."),
+R("The bridge was first built by people in the 1920s.",["Убрать by…","Оставить"],"Убрать by…","by people — бессмысленно."),
+R("The meeting was organised by our managing director.",["Убрать by…","Оставить"],"Оставить","Конкретный человек важен."),
+R("The criminal was sent to prison by the judge.",["Убрать by…","Оставить"],"Убрать by…","Очевидно — судья.")]},
+{n:"Формы пассива: выбери",items:[
+R("The Taj Mahal ___ in the 17th century.",["built","was built","has built"],"was built","Прошлое → was + V3."),
+R("English ___ all over the world.",["is spoken","speaks","is speak"],"is spoken","Present passive."),
+R("The new bridge ___ next year.",["will build","will be built","will been built"],"will be built","Future: will be + V3."),
+R("The asteroid ___ near our planet in 1891.",["was first be seen","was first seen"],"was first seen","Review p.101: лишнее be."),
+R("The robot ___ to analyse the surface of Mars.",["will has be used","will be used"],"will be used","Review p.101."),
+R("Hundreds of NEOs ___ yet.",["haven't been discovered","haven't discovered","weren't discovered yet"],"haven't been discovered","Present Perfect passive."),
+R("This rock must ___ before it hits the Earth.",["destroy","be destroyed","been destroyed"],"be destroyed","Modal + be + V3."),
+R("A new design ___ by our team right now.",["is being developed","is developed","has developed"],"is being developed","Процесс сейчас: is being + V3."),
+R("Paper ___ from wood.",["makes","is made","is making"],"is made","Факт, пассив."),
+R("The windows ___ yet. They're still dirty.",["haven't been cleaned","didn't clean","aren't cleaning"],"haven't been cleaned","Present Perfect passive.")]},
+{n:"Ex. 4, p.93: пассивы из статьи про астероиды — какое время?",items:[
+R("The Earth has been struck many times in the past.",["present perfect passive","past simple passive","future passive"],"present perfect passive","has been + V3."),
+R("The rock, 2001 YB5, was first seen in December 2000.",["past simple passive","present simple passive","modal passive"],"past simple passive","was + V3."),
+R("It is estimated that about 500 NEOs have not yet been discovered. (is estimated)",["present simple passive","past simple passive"],"present simple passive","is + V3."),
+R("…500 NEOs have not yet been discovered.",["negative passive (present perfect)","future passive"],"negative passive (present perfect)","have not been + V3."),
+R("30 percent of the sky hasn't been surveyed.",["negative passive (present perfect)","past simple passive"],"negative passive (present perfect)","hasn't been + V3."),
+R("A research project has just been set up by the EPSRC.",["present perfect passive","past simple passive"],"present perfect passive","has been set up."),
+R("Computer simulations will be used to work out…",["future passive","modal passive"],"future passive","will be + V3."),
+R("…to see if asteroids can in fact be deflected.",["modal passive","present simple passive"],"modal passive","can be + V3."),
+R("Plans have already been announced by ESA.",["present perfect passive","future passive"],"present perfect passive","have been + V3."),
+R("Apophis is expected to make its closest pass in 2029.",["present simple passive","past simple passive"],"present simple passive","is + V3."),
+R("Which preposition introduces the agent?",["by","with","from"],"by","…set up by the EPSRC."),
+R("Why passive in «500 NEOs have not yet been discovered»?",["Деятель неважен/неизвестен","Хотим подчеркнуть деятеля"],"Деятель неважен/неизвестен","Ex. 5a: кто откроет — неизвестно.")]},
+{n:"Ex. 8, p.93 + p.168: квиз на пассив",items:[
+R("The Taj Mahal ___ around 1640.",["was built","built","is built"],"was built","Прошлое → was built."),
+R("The ballpoint pen ___ by Laszlo Jozsef Biro.",["invented","was invented","is invented"],"was invented","was invented by."),
+R("Nokia mobile phones ___ in Finland.",["are made","were make","make"],"are made","Сейчас → are made."),
+R("The first computer ___ by Alan Turing.",["was developed","developed","is develop"],"was developed","Прошлое."),
+R("The World Wide Web ___ by Tim Berners-Lee.",["was invented","has invent","invented"],"was invented","Прошлое."),
+R("The telephone ___ by Alexander Bell.",["was invented","is inventing","invented"],"was invented","Прошлое."),
+R("Microsoft ___ by Bill Gates.",["was set up","set up","is set"],"was set up","set up — set — set (V3 = set)."),
+R("The X-ray tube ___ by William Coolidge.",["was refined","refined","is refine"],"was refined","Прошлое."),
+R("The Nobel Prize for Physics ___ to Guglielmo Marconi in 1909.",["was given","gave","is given"],"was given","Прошлое, give–gave–given."),
+R("Diamonds ___ in South Africa.",["are mined","mine","are mine"],"are mined","Present passive."),
+R("Coffee ___ in Brazil.",["is grown","grows by","is grew"],"is grown","grow–grew–grown.")]},
+{n:"Дополнительно: открой скобки (пассив)",items:[
+I("This bridge ___ (build) in 1903.","was built","Past Simple passive."),
+I("Millions of cars ___ (produce) in Japan every year.","are produced","Present passive."),
+I("The results ___ (publish) next month.","will be published","Future passive."),
+I("The museum ___ (just / open) to the public.","has just been opened","has just been + V3."),
+I("Mobile phones ___ (must / switch off) during the exam.","must be switched off","Modal passive."),
+I("The Eiffel Tower ___ (design) by Gustave Eiffel's company.","was designed","Past passive."),
+I("The new prototype ___ (test) in a wind tunnel tomorrow.","will be tested","Future passive."),
+I("English ___ (teach) in all schools in Russia.","is taught","teach–taught–taught."),
+I("The asteroid ___ (not / discover) until 2004.",["wasn't discovered"],"Past negative."),
+I("Several mistakes ___ (find) in the report so far.",["have been found"],"Present Perfect passive."),
+I("This problem ___ (can / solve) easily.","can be solved","can be + V3."),
+I("The letters ___ (send) yesterday.","were sent","Past, мн.ч."),
+I("Our flat ___ (clean) every Saturday.","is cleaned","Present passive."),
+I("Have the tests ___ yet? (complete)",["been completed"],"Have … been completed?")]}
+]},
+{id:"articles",t:"9.2 Articles",
+th:`<table><tr><th>Артикль</th><th>Когда</th><th>Пример</th></tr>
+<tr><td><b>a / an</b></td><td>впервые упоминаем один предмет (ед.ч.); <b>профессия</b></td><td class="ex">Tokyo has a major problem. I'm an engineer.</td></tr>
+<tr><td><b>the</b></td><td>уже упоминали / понятно, какой</td><td class="ex">…the problem</td></tr>
+<tr><td><b>the</b></td><td>единственный в своём роде</td><td class="ex">the Earth, the moon, the world, the government</td></tr>
+<tr><td><b>the</b></td><td>превосходная степень</td><td class="ex">the largest, one of the slowest</td></tr>
+<tr><td><b>the</b></td><td>некоторые страны, моря, океаны, реки, горы (мн.)</td><td class="ex">the UK, the USA, the UAE, the Netherlands, the Pacific, the Amazon, the Alps</td></tr>
+<tr><td><b>—</b></td><td>общее мн.ч. / впервые мн.ч.</td><td class="ex">Scientists haven't found… Cars cause pollution.</td></tr>
+<tr><td><b>—</b></td><td>города и большинство стран</td><td class="ex">Paris, Tokyo, Dubai, Canada, Japan, London</td></tr></table>
+<div class="warn"><b>an</b> — перед гласным <i>звуком</i>: an engineer, an hour; но a university. Ошибка из Review: <s>to the London</s> → to London.</div>`,
+sets:[
+{n:"Extra practice 3, p.151",items:[
+R("I'm ___ engineer for a large building firm.",A,"an","Профессия, гласный звук → an."),
+R("The flight stops in ___ Tokyo.",A,"—","Город → без артикля."),
+R("There's ___ major problem with this idea.",A,"a","Первое упоминание."),
+R("We're going skiing in ___ Swiss Alps this winter.",A,"the","Горы → the."),
+R("We thought we might go to ___ Canada.",A,"—","Страна → без артикля."),
+R("She wants to become ___ nurse.",A,"a","Профессия."),
+R("I think ___ cars are the most serious cause of pollution.",A,"—","Общее мн.ч."),
+R("This is one of ___ slowest trains I've ever been on.",A,"the","Превосходная степень."),
+R("The tunnel passes under ___ sea from England to France.",A,"the","Известное море (Ла-Манш)."),
+R("Trains run several times a day. Tickets for ___ trains cost from £25.",A,"the","Уже упомянуты.")]},
+{n:"Ex. 4, p.94: текст про Дубай",items:[
+R("John lives and works in ___ United Arab Emirates.",A,"the","the UAE — как the UK."),
+R("He is currently working in ___ Dubai.",A,"—","Город."),
+R("…the capital of one of ___ seven emirates.",A,"the","Конкретные, известные."),
+R("There has been a massive number of ___ engineering projects…",A,"—","Мн.ч., общее."),
+R("…across ___ city recently.",A,"the","Уже упомянутый город."),
+R("…construction in ___ UAE is…",A,"the","the UAE."),
+R("…currently ___ fastest…",A,"the","Превосходная."),
+R("…in ___ world.",A,"the","Единственный."),
+R("This is mainly because ___ government wants to build…",A,"the","Понятно, какое правительство."),
+R("…to spread ___ economy of the country.",A,"the","Конкретная (of the country)."),
+R("One of ___ biggest projects…",A,"the","Превосходная."),
+R("…is ___ theme park called Dubailand.",A,"a","Первое упоминание, ед.ч."),
+R("Others include ___ huge shopping centres…",A,"—","Мн.ч., впервые."),
+R("…and ___ tourist attractions.",A,"—","Мн.ч."),
+R("Everywhere you look you can see ___ crane.",A,"a","Один, любой."),
+R("15–20 percent of ___ world's cranes are in Dubai!",A,"the","the world.")]},
+{n:"Смешанная практика",items:[
+R("I'm going to ___ London for a weekend break.",A,"—","Review p.101."),
+R("___ Earth's moon is a natural satellite.",A,"the","Единственный."),
+R("It's ___ largest engineering project of its kind.",A,"the","Превосходная."),
+R("She works as ___ lawyer.",A,"a","Профессия."),
+R("___ Amazon is the longest river in South America.",A,"the","Реки — the."),
+R("He studied at ___ university in Germany.",A,"a","a university (звук [ju])."),
+R("I waited for ___ hour.",A,"an","an hour (h не читается)."),
+R("___ engineers are designing a train which will travel under the city.",A,"—","Общее мн.ч."),
+R("They live in ___ Netherlands.",A,"the","the Netherlands."),
+R("We visited ___ Russia last year.",A,"—","Большинство стран без артикля.")]},
+{n:"Дополнительно: текст про туннель",items:[
+R("Engineers want to build ___ tunnel under the Atlantic Ocean.",A,"a","Первое упоминание."),
+R("___ tunnel would connect New York and London.",A,"the","Уже упомянут."),
+R("It would go under ___ Atlantic Ocean.",A,"the","Океан → the."),
+R("Trains would travel at ___ speed of 8,000 km per hour.",A,"a","a speed of…"),
+R("It would be ___ longest tunnel in the world.",A,"the","Превосходная."),
+R("___ trains would travel in a vacuum.",A,"the","Конкретные (в туннеле)."),
+R("The journey from ___ New York to London would take 54 minutes.",A,"—","Город."),
+R("___ engineers say the project would cost billions.",A,"—","Общее мн.ч."),
+R("The tunnel would start in ___ United States.",A,"the","the United States."),
+R("It is ___ amazing idea.",A,"an","Гласный звук."),
+R("___ Pacific is bigger than the Atlantic.",A,"the","Океан."),
+R("He works as ___ architect in ___ Moscow.",["an / —","a / the","the / —"],"an / —","Профессия + город.")]}
+]},
+{id:"review",t:"Review 7–9",sets:[
+{n:"Review Ex. 2, p.100: Designing at a new level!",items:[
+I("It ___ look like a giant tea cup to you or me… (has, a, can, whose, be, can't, might, is, the, have, was, should)","might","might look like = возможно, выглядит."),
+I("It might look like ___ giant tea cup…","a","Первое упоминание."),
+I("…the Dutchtub is a lightweight plastic hot tub that ___ be used anywhere.","can","can be used."),
+I("Water ___ heated by a wood fire in the metal coil.","is","Present passive: is heated."),
+I("The cold water is naturally pulled from the bottom up into ___ top.","the","the top."),
+I("It ___ invented by Floris Schoonderbeek in 2002.","was","Past passive: was invented."),
+I("…and it ___ recently been selected for a Dutch design award.","has","Present Perfect passive: has been selected."),
+I("Floris, ___ other designs include a mobile library, believes…","whose","Чьи дизайны → whose."),
+I("…believes his invention ___ take outdoor bathing to 'a new level'!","should","should = ожидание."),
+I("And if you ___ afford the price of €4400…","can't","can't afford."),
+I("…you don't ___ to.","have","don't have to."),
+I("It can ___ rented for a day instead.","be","can be rented.")]},
+{n:"Language check, p.101: убери лишнее слово",items:[
+R("We really don't mustn't miss the flight.",["don't","really","miss"],"don't","mustn't уже отрицание."),
+R("It might to be true that he designed the first helicopter.",["to","be","that"],"to","После might без to."),
+R("It's used for to opening tin cans.",["to","for","used"],"to","for + -ing."),
+R("A vacation is a period in the year that when you get a break.",["that","when","in"],"that","when уже есть."),
+R("This is a room that children can use it at lunchtime.",["it","that","can"],"it","Не повторяем объект."),
+R("Let's us look at this another way.",["us","look","way"],"us","Let's = let us."),
+R("We look forward to be seeing you.",["be","to","forward"],"be","look forward to + -ing."),
+R("The asteroid was first be seen near our planet in 1891.",["be","was","first"],"be","was seen."),
+R("The moving robot will has be used to analyse Mars.",["has","be","will"],"has","will be used."),
+R("I'm going to the London for a weekend break.",["the","to","a"],"the","Город без артикля.")]},
+{n:"Review Ex. 3, p.100: словообразование",items:[
+I("One of the greatest ___ achievements of the 21st century. (ENGINEER)","engineering","Пример."),
+I("Plans were first ___ in 1919. (DEVELOP)","developed","Пассив: were developed."),
+I("It went into ___ 70 years later. (PRODUCE)","production","go into production."),
+I("The dam is admired for its technical ___. (INNOVATE)",["innovation","innovations"],"Существительное → innovation."),
+I("Electricity which is ___ from the dam… (PRODUCE)","produced","Пассив: is produced."),
+I("…including ___ and industry in the east. (MANUFACTURE)","manufacturing","Производство → manufacturing."),
+I("Only three percent of ___ will benefit. (USE)","users","Пользователи → users.")]}
+]},
+{id:"vocab",t:"Лексика",vocab:true},
+{id:"essay",t:"Эссе",essay:true},
+{id:"final",t:"Итоговый тест",final:true}
+];
+
+const V=[
+["Unit 7 · Word building"],
+["art","искусство"],["artist","художник"],["artistic","художественный, творческий"],["designer","дизайнер"],["develop","разрабатывать, развивать"],["developer","разработчик"],["development","развитие, разработка"],["engineer","инженер"],["engineering","инженерия"],["innovate","вводить новшества"],["innovator","новатор"],["innovation","инновация, нововведение"],["innovative","инновационный"],["invent","изобретать"],["inventor","изобретатель"],["invention","изобретение"],["inventive","изобретательный"],["manufacture","производить (на заводе)"],["manufacturer","производитель (компания)"],["product","продукт, изделие"],["productive","продуктивный"],["scientific","научный"],["scientist","учёный"],["usable","удобный в использовании"],["user","пользователь"],["well-designed","хорошо продуманный"],
+["Unit 7 · Design"],
+["elegant","элегантный"],["functional","функциональный, практичный"],["futuristic","футуристический"],["handmade","ручной работы"],["mass-produced","массового производства"],["retro","в стиле ретро"],["streamlined","обтекаемый"],["stylish","стильный"],["traditional","традиционный"],["up to date","современный, актуальный"],
+["Unit 7 · Abstract nouns"],
+["consumerism","потребительство, культ потребления"],["efficiency","эффективность"],["industrialisation","индустриализация"],["modernity","современность"],["optimism","оптимизм"],["streamlining","придание обтекаемой формы; упрощение"],["it's made of","он сделан из"],["it's aimed at","он рассчитан на"],["it would appeal to","он понравится (кому-то)"],["value for money","выгодное соотношение цены и качества"],
+["Unit 8 · Education"],
+["approach","подход"],["compulsory education","обязательное образование"],["continuous assessment","текущая оценка успеваемости"],["criticise","критиковать"],["primary school","начальная школа"],["secondary school","средняя школа"],["environment","среда, обстановка"],["fail (an exam)","провалить (экзамен)"],["pass (an exam)","сдать (экзамен)"],["graduate","окончить вуз; выпускник"],["hand in","сдавать (работу)"],["higher education","высшее образование"],["pace","темп"],["unique","уникальный"],["degree","учёная степень, диплом"],["tuition fees","плата за обучение"],["debt","долг"],["loan","кредит, заём"],["thesis","диссертация, дипломная работа"],["revise (for an exam)","повторять (к экзамену)"],["retake","пересдавать"],
+["Unit 8 · Learning"],
+["continuing education","непрерывное образование (для взрослых)"],["corporate training","корпоративное обучение"],["correspondence course","заочный курс"],["distance learning","дистанционное обучение"],["e-learning","электронное обучение"],["home schooling","домашнее обучение"],["lifelong learning","обучение в течение всей жизни"],["postgraduate programme","программа магистратуры / аспирантуры"],
+["Unit 9 · Word combinations"],
+["build a model","построить модель"],["do research","проводить исследование"],["do safety tests","проводить испытания на безопасность"],["find a solution","найти решение"],["make a breakthrough","совершить прорыв"],["meet a deadline","уложиться в срок"],["solve a problem","решить проблему"],["test a theory","проверить теорию"],
+["Unit 9 · Space"],
+["asteroid","астероид"],["collision","столкновение"],["comet","комета"],["deflect","отклонить (с курса)"],["devastation","опустошение, разрушение"],["impact","удар; воздействие"],["meteorite","метеорит"],["threat","угроза"],
+["Unit 9 · Production"],
+["aircraft","самолёт, воздушное судно"],["aviation","авиация"],["flight test","лётное испытание"],["mass-produce","выпускать серийно"],["modification","изменение, модификация"],["prototype","прототип, опытный образец"],["simulation","моделирование, симуляция"],["wind tunnel","аэродинамическая труба"]
+];
+const W=V.filter(v=>v.length==2);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(arr,k,not)=>shuf(arr.filter(x=>x!==not)).slice(0,k);
+const vEnRu=()=>W.map(w=>R(`<b>${w[0]}</b> — это…`,shuf([w[1],...pick(W,3,w).map(x=>x[1])]),w[1],`${w[0]} = ${w[1]}`));
+const vRuEn=()=>W.map(w=>R(`Как по-английски: <b>${w[1]}</b>?`,shuf([w[0],...pick(W,3,w).map(x=>x[0])]),w[0],`${w[1]} = ${w[0]}`));
+const vSets=[
+{n:"Англ → рус (все слова)",gen:vEnRu},
+{n:"Рус → англ (все слова)",gen:vRuEn},
+{n:"Extra practice 5, p.151: make / do / meet…",items:[
+R("Finally, they've ___ a breakthrough.",["solved","made"],"made","make a breakthrough."),
+R("We've been ___ some research into it.",["doing","finding"],"doing","do research."),
+R("Did you ___ the safety tests?",["make","do"],"do","do safety tests."),
+R("Have they ___ the prototype yet?",["built","met"],"built","build a prototype/model."),
+R("I'd like to ___ your theory.",["make","test"],"test","test a theory."),
+R("We still haven't ___ a good solution.",["found","done"],"found","find a solution."),
+R("I've ___ the problem with the machine.",["met","solved"],"solved","solve a problem."),
+R("Do you think we'll ___ the deadline?",["meet","do"],"meet","meet a deadline.")]},
+{n:"Extra practice 5, p.147: суффиксы",items:[
+I("He has very tradition___ views.","al","traditional."),
+I("My nephew is a software design___.","er","designer."),
+I("This keyboard is very us___-friendly.","er","user-friendly."),
+I("This plan is very innovat___.","ive","innovative."),
+I("He's a very artist___ person.","ic","artistic."),
+I("One scientif___ theory says…","ic","scientific."),
+I("We'll have to contact the manufactur___.","er","manufacturer."),
+I("That film is really futurist___.","ic","futuristic."),
+I("I'd like a kitchen that's function___.","al","functional."),
+I("I'm an engine___ specialising in bridges.","er","engineer.")]},
+{n:"Review 4, p.100: учёба",items:[
+R("You have ___ good progress this term.",["made","done"],"made","make progress."),
+R("You ___ good grades on both essays.",["got","studied"],"got","get grades."),
+R("You ___ the second essay in a week late.",["handed","took"],"handed","hand in."),
+R("Please ___ your best to follow the schedule.",["make","do"],"do","do your best."),
+R("…the test that you ___.",["failed","graduated"],"failed","fail a test."),
+R("You are able to ___ it next term.",["retake","remake"],"retake","retake an exam."),
+R("Spend part of your break ___ for it.",["passing","revising"],"revising","revise for an exam."),
+R("It will help you ___ a good degree.",["get","make"],"get","get a degree.")]}
+];
+
+const LH={
+modals:`<ol>
+<li><b>Ищи слово-подсказку</b> в самом предложении:
+<table><tr><td>law, rule, regulations, «it's the law», «it's the rule»</td><td><b>have to</b></td></tr>
+<tr><td>I think, I feel, really, «я обязательно должен»</td><td><b>must</b></td></tr>
+<tr><td>forbidden, dangerous, harms, «не смей»</td><td><b>mustn't</b></td></tr>
+<tr><td>«we'll have time tomorrow», «…is fine too», free, Sunday</td><td><b>don't have to</b></td></tr>
+<tr><td>advise, «you look tired», «it's a good idea»</td><td><b>should</b></td></tr>
+<tr><td>maybe, possible, likely, «not sure»</td><td><b>could / might</b></td></tr>
+<tr><td>able, know how, умеет</td><td><b>can</b></td></tr></table></li>
+<li><b>Переведи на русский.</b> «Нельзя» → mustn't. «Не надо, не обязательно» → don't have to. Если перевод путает — это ловушка.</li>
+<li><b>Перефразирование (Extra practice 1):</b> unable → can't · it's important (I think) → must · essential / the law says → have to · advise not → shouldn't · likely → could · isn't necessary → don't have to.</li>
+<li><b>После модального — голый глагол:</b> без to, без -s, без -ed. Единственное исключение — have to (he <u>has</u> to, did you <u>have</u> to).</li>
+<li>Прошлое от must и have to — <b>had to</b>. Прошлое от can — <b>could</b>.</li></ol>`,
+deduction:`<ol>
+<li><b>Как понять, что это догадка, а не обязанность:</b> после модального почти всегда стоит <b>be</b> и рядом есть факт-доказательство («The door is open», «It's midnight now»).</li>
+<li><b>Слова-маркеры при перефразировании:</b>
+<table><tr><td>I'm sure, definitely, certainly, obviously</td><td><b>must be</b></td></tr>
+<tr><td>I'm sure… not, impossible, «too modern», «only plastic»</td><td><b>can't be</b></td></tr>
+<tr><td>maybe, perhaps, possibly, «not sure», «I don't know»</td><td><b>might / could be</b></td></tr></table></li>
+<li><b>Шкала:</b> must (100% да) → might/could (50/50) → can't (0%). Представь стрелку и поставь её.</li>
+<li>Если в исходном предложении <b>is/are + -ing</b> (aren't promoting, is working) → оставь -ing: <b>must be working, can't be promoting</b>.</li>
+<li><b>Запрещённый вариант:</b> mustn't be в догадках не бывает! Противоположность must be — всегда can't be.</li></ol>`,
+defining:`<ol>
+<li><b>Алгоритм выбора слова — смотри на слово ПЕРЕД пропуском:</b> человек → who · вещь/идея → which · место → where · время (day, year, period) → when.</li>
+<li><b>whose:</b> если ПОСЛЕ пропуска сразу идёт существительное без артикля, которое «принадлежит» предыдущему (the one ___ <u>sister</u>, a man ___ <u>life</u>, the band ___ <u>CD</u>) → whose. Проверка: можно сказать «чей/чья».</li>
+<li><b>that — спасательный круг:</b> в определительных (без запятых) that подходит и для людей, и для вещей. Не знаешь, who или which — пиши that. Но that не заменяет whose, where и when.</li>
+<li><b>Можно ли выбросить:</b> смотри на слово ПОСЛЕ пропуска. Местоимение или существительное (I, you, we, children) → можно. Глагол (has, can, live) → нельзя.</li>
+<li><b>where или which для места?</b> Если в конце стоит предлог (the house ___ I lived <u>in</u>) или после пропуска сразу глагол (the shop ___ <u>sells</u>) → which/that. Если предложение законченное без предлога → where.</li>
+<li><b>Найди лишнее слово:</b> ищи повтор — it, him, her, he после глагола, предлог после where, два слова подряд (that when).</li></ol>`,
+nondef:`<ol>
+<li><b>Видишь запятую перед пропуском → that запрещён.</b> Только who, which, whose, where, when.</li>
+<li><b>Когда нужны запятые:</b> перед придаточным стоит имя собственное (Oxford, Maria Montessori, John) или что-то единственное (my mother, the President, our university). Это non-defining.</li>
+<li><b>Считай запятые:</b> придаточное в середине — запятая И перед ним, И после (перед основным глаголом: …, which was founded in 1386, <u>has</u>…). Придаточное в конце — одна запятая.</li>
+<li><b>Ничего не выбрасываем:</b> в non-defining who/which опустить нельзя никогда.</li>
+<li><b>«, which» в конце</b> может относиться ко всему предложению: I passed, which surprised everyone (= что удивило всех).</li>
+<li><b>Соединение предложений:</b> второе предложение повторяет кого-то из первого (He, It, There, Her) → замени его на who / which / where / whose и вставь сразу после этого слова.</li></ol>`,
+passive:`<ol>
+<li><b>Алгоритм превращения:</b> 1) определи время активного глагола; 2) поставь <b>be</b> в ТОМ ЖЕ времени; 3) добавь V3.
+<table><tr><td>fly / flies</td><td>→ is / are flown</td></tr><tr><td>did</td><td>→ was / were done</td></tr><tr><td>has launched</td><td>→ has been launched</td></tr><tr><td>will build</td><td>→ will be built</td></tr><tr><td>can play</td><td>→ can be played</td></tr><tr><td>is developing</td><td>→ is being developed</td></tr></table></li>
+<li><b>Число be — по НОВОМУ подлежащему:</b> The tests <u>were</u>, The plane <u>was</u>, Our questions <u>haven't</u> been.</li>
+<li><b>Актив или пассив?</b> Подлежащее само делает действие → актив (Our company has invested). С подлежащим что-то делают → пассив (The Head of Research has been suspended). <b>happen, arrive, die</b> в пассиве не бывают.</li>
+<li><b>Слова just, already, finally, all, yet</b> ставь после has/have: have <u>finally</u> been completed, have <u>all</u> invested, haven't been discovered <u>yet</u>.</li>
+<li><b>by + деятель убери</b>, если это people, someone, they или очевидно (her employer, the judge). Оставь, если это конкретное имя или важная информация.</li>
+<li><b>Выучи V3:</b> build–built, do–done, make–made, see–seen, fly–flown, give–given, teach–taught, grow–grown, find–found, send–sent, set–set, write–written, speak–spoken.</li>
+<li><b>Найди лишнее:</b> в пассиве только ОДИН be: <s>was be seen</s>, <s>will has be used</s>.</li></ol>`,
+articles:`<ol>
+<li><b>Проходи по шагам, первый подошедший — ответ:</b>
+<table><tr><td>1. Город, большинство стран (Tokyo, Canada, London, Russia)</td><td><b>—</b></td></tr>
+<tr><td>2. Страна со словами United / Kingdom / States / Emirates / Republic или во мн.ч. (Netherlands); моря, океаны, реки, горы (Alps)</td><td><b>the</b></td></tr>
+<tr><td>3. Превосходная степень: -est, most, one of the…</td><td><b>the</b></td></tr>
+<tr><td>4. Профессия после be / as / become</td><td><b>a / an</b></td></tr>
+<tr><td>5. Единственное в мире: world, Earth, sun, moon, government, economy of the country</td><td><b>the</b></td></tr>
+<tr><td>6. Мн.ч. или «вообще» (cars, engineers, projects)</td><td><b>—</b></td></tr>
+<tr><td>7. Уже упоминалось / понятно, какой именно</td><td><b>the</b></td></tr>
+<tr><td>8. Один, впервые, «какой-то»</td><td><b>a / an</b></td></tr></table></li>
+<li><b>a или an — по ЗВУКУ:</b> an engineer, an hour, an amazing; но a university, a European.</li>
+<li><b>«of the»-проверка:</b> если после существительного идёт of + что-то конкретное (the economy <u>of the country</u>, the capital <u>of</u>…) → the.</li>
+<li>В тексте с пропусками вернись на 1–2 предложения назад: если слово уже было → the.</li></ol>`,
+review:`<ol>
+<li><b>Gap-fill со словами из рамки (Ex. 2):</b> вычёркивай использованные слова. Смотри на то, что ПОСЛЕ пропуска: V3 (heated, invented) → нужен be/is/was/has; голый глагол (look, take) → модальный; существительное (other designs) после запятой и имени → whose.</li>
+<li><b>Language check — убери лишнее слово:</b> типичные лишние — двойное отрицание (don't mustn't), to после модального, повтор it/her, второй be в пассиве, the перед городом, лишний предлог (for to), us после let's.</li>
+<li><b>Словообразование (Ex. 3):</b> после the / of / its / technical → существительное (production, innovation, users); после is / was / were → V3 (developed, produced); перед существительным → прилагательное. Мн.ч. проверь по смыслу (three percent of users).</li></ol>`
+};
+
+const ESSAY=`<h2>Эссе: структура на уверенную «3» (и выше)</h2>
+<details class="theory" open><summary>Шаблон opinion essay (≈200–250 слов, 4–5 абзацев)</summary>
+<table>
+<tr><th>Абзац</th><th>Что писать</th><th>Готовые фразы</th></tr>
+<tr><td><b>1. Введение</b><br>2–3 предложения</td><td>Перефразируй тему своими словами + твоё мнение (тезис)</td><td class="ex">Nowadays, many people argue that… / It is often said that… / In my opinion, … / I strongly believe that…</td></tr>
+<tr><td><b>2. Аргумент 1</b></td><td>Тезис + объяснение + пример</td><td class="ex">Firstly, … / To begin with, … / For example, … / This means that…</td></tr>
+<tr><td><b>3. Аргумент 2</b></td><td>Тезис + объяснение + пример</td><td class="ex">Secondly, … / Moreover, … / In addition, … / For instance, …</td></tr>
+<tr><td><b>4. Контраргумент</b></td><td>Чужое мнение + почему ты не согласен</td><td class="ex">On the other hand, some people claim that… However, … / Although…, …</td></tr>
+<tr><td><b>5. Вывод</b><br>2 предложения</td><td>Повтори мнение другими словами, без новых аргументов</td><td class="ex">To sum up, … / In conclusion, … / All things considered, I believe…</td></tr></table>
+<div class="warn">Что даёт баллы: чёткие абзацы, связки (firstly, however, moreover, in conclusion), нейтральный стиль <b>без сокращений</b> (do not, it is), и грамматика юнитов: 1–2 пассива, относительное придаточное, модальные (should, must, have to). Не пиши <i>I think</i> в каждом предложении. Посчитай слова: меньше лимита — минус баллы.</div></details>
+<details class="theory"><summary>Пример эссе по теме Unit 8: «Should university education be free?»</summary>
+<div class="essay">
+<p>Nowadays, the cost of higher education is a hot topic in many countries. Some people believe that students <mark>should</mark> pay for their studies, while others argue that university <mark>should be</mark> free for everyone. In my opinion, higher education <mark>should be paid for</mark> by the state.</p>
+<p>Firstly, education is an investment in the whole country. Graduates usually get better jobs and pay higher taxes, <mark>which</mark> helps the economy. This means that students <mark>should not have to</mark> pay twice.</p>
+<p>Secondly, high fees stop many talented young people from going to university. Students <mark>whose</mark> parents are not rich often have to take out loans and get into debt. As a result, a university degree becomes a privilege rather than a right.</p>
+<p>On the other hand, some people claim that free education is too expensive for the government and that students <mark>must</mark> take responsibility for their own future. However, this problem <mark>could be solved</mark> by giving free places to the best students and by creating more distance learning programmes.</p>
+<p>To sum up, I am convinced that higher education <mark>has to be</mark> available to everyone. A country <mark>where</mark> young people can study for free is a country with a successful future.</p></div>
+<p class="hint">Выделены конструкции из Units 7–9: модальные, пассив, относительные придаточные. Это 220 слов.</p></details>
+<details class="theory"><summary>Возможные темы по юнитам и идеи аргументов</summary>
+<table>
+<tr><th>Тема</th><th>Аргументы</th></tr>
+<tr><td>Is university worth it? (U8)</td><td>+ лучшая работа, зарплата, связи, развитие · − долги, нет гарантии работы, опыт важнее</td></tr>
+<tr><td>Single-sex schools (U8)</td><td>+ меньше отвлекаются, выше оценки · − не готовит к реальной жизни, хуже социальные навыки</td></tr>
+<tr><td>Distance learning vs traditional (U8)</td><td>+ гибкость, свой темп, дешевле · − нет общения, нужна дисциплина</td></tr>
+<tr><td>Good design: function or style? (U7)</td><td>+ функциональность важнее, удобство · − стиль продаёт, эмоции</td></tr>
+<tr><td>Should money be spent on space/engineering projects? (U9)</td><td>+ прорывы, защита от астероидов, рабочие места · − деньги нужны на образование и медицину</td></tr></table></details>
+<details class="theory"><summary>Листенинг: как не потерять баллы</summary>
+<p>1) До аудио прочитай вопросы и подчеркни ключевые слова. 2) В True/False/Not given ищи синонимы, а не те же слова. 3) Первое прослушивание — общий смысл, второе — проверка. 4) Не оставляй пропусков — угадывай. 5) Ловушки: говорящий сначала называет одно, потом поправляется (<i>Actually, no…</i>, <i>but</i>, <i>however</i>).</p></details>`;
+const SUB={modals:"Модальные глаголы",deduction:"Догадки: must / might / can't",defining:"Определительные придаточные",nondef:"Придаточные с запятыми",passive:"Пассивный залог",articles:"Артикли a / an / the",review:"Упражнения из Review",vocab:"Слова юнитов 7–9",essay:"Структура и пример",final:"40 случайных вопросов"};
+let st={};try{st=JSON.parse(localStorage.getItem("kr79")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("kr79",JSON.stringify(st))}catch(e){}};
+const app=document.getElementById("app"),dr=document.getElementById("drawer"),dim=document.getElementById("dim"),tabsEl=document.getElementById("tabs"),db=document.getElementById("db");
+let cur=null,setIdx=0,queue=[],total=0,wrong=0;
+const setsOf=s=>s.vocab?vSets:s.sets||[];
+const done=s=>setsOf(s).filter((x,i)=>st[s.id+i]).length;
+const ring=(d,n)=>{const p=n?d/n:0,c=2*Math.PI*14;return `<svg class="ring" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="#e6e8ee" stroke-width="4"/><circle cx="17" cy="17" r="14" fill="none" stroke="${p==1?"#15934f":"#2f5bea"}" stroke-width="4" stroke-linecap="${p?"round":"butt"}" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 17 17)"/></svg>`};
+
+function home(){cur=null;closeD();
+ const row=s=>{const n=setsOf(s).length,d=done(s);return `<button class="row" data-id="${s.id}">${n?ring(d,n):'<span class="ring"></span>'}<span class="tx"><b>${s.t}</b><small>${SUB[s.id]||""}</small></span>${n?`<span class="pg ${d==n?"full":""}">${d}/${n}</span>`:""}<span class="ar">›</span></button>`};
+ const g=S.filter(s=>s.sets);
+ app.innerHTML=`<div class="wrap home"><h1>Английский: Units 7–9</h1><p class="sub">Выбери тему. Ошибки возвращаются в конец, пока не ответишь верно всё.</p>
+ <div class="grp">Грамматика</div>${g.map(row).join("")}
+ <div class="grp">Остальное</div>${["vocab","essay","final"].map(id=>row(S.find(s=>s.id==id))).join("")}</div>`;
+ app.querySelectorAll(".row").forEach(b=>b.onclick=()=>openT(b.dataset.id));scrollTo(0,0)}
+
+function bar(title,rb){return `<div class="top"><div class="wrap"><button class="back" id="bk" aria-label="Назад">←</button><h2>${title}</h2>${rb?`<button class="rulebtn" id="rb">${rb}</button>`:""}</div></div>`}
+function openT(id){cur=S.find(s=>s.id==id);const sets=setsOf(cur);setIdx=Math.max(0,sets.findIndex((x,i)=>!st[cur.id+i]));if(setIdx<0)setIdx=0;topic();scrollTo(0,0)}
+function topic(){const s=cur;
+ if(s.essay){app.innerHTML=bar("Эссе")+`<div class="wrap page">${ESSAY}</div>`;wire();return}
+ if(s.final){app.innerHTML=bar("Итоговый тест","Лайфхаки")+`<div class="wrap"><p class="hint" style="margin:18px 0">40 случайных вопросов по всей грамматике.</p><div id="dr0" class="card"></div></div>`;wire();
+  start(shuf(S.filter(x=>x.sets).flatMap(x=>x.sets.flatMap(y=>y.items))).slice(0,40));return}
+ const sets=setsOf(s);
+ app.innerHTML=bar(s.t,s.vocab?"Словарь":"Правило")+`<div class="wrap"><div class="pick"><select id="sel">${sets.map((x,i)=>`<option value="${i}" ${i==setIdx?"selected":""}>${st[s.id+i]?"✓ ":""}${x.n}</option>`).join("")}</select><small>Упражнение ${setIdx+1} из ${sets.length} · пройдено ${done(s)}</small></div><div id="dr0" class="card"></div></div>`;
+ wire();document.getElementById("sel").onchange=e=>{setIdx=+e.target.value;topic()};
+ const x=sets[setIdx];start(shuf(x.gen?x.gen():x.items))}
+function wire(){document.getElementById("bk").onclick=home;const r=document.getElementById("rb");if(r)r.onclick=openD}
+
+function openD(){const s=cur;let tabs=[];
+ if(s.vocab)tabs=[["Словарь",V.map(v=>v.length==1?`<div class="vh">${v[0]}</div>`:`<div class="vl"><span>${v[0]}</span><span>${v[1]}</span></div>`).join("")]];
+ else{if(s.th)tabs.push(["Правило",s.th]);if(LH[s.id])tabs.push(["Лайфхаки",LH[s.id]])}
+ if(s.final)tabs=[["Все лайфхаки",S.filter(x=>LH[x.id]).map(x=>`<h3>${x.t}</h3>${LH[x.id]}`).join("")]];
+ const show=i=>{tabsEl.innerHTML=tabs.map((t,j)=>`<button class="${i==j?"on":""}" data-j="${j}">${t[0]}</button>`).join("");db.innerHTML=tabs[i][1];db.scrollTop=0};
+ tabsEl.onclick=e=>{const b=e.target.closest("button");if(b)show(+b.dataset.j)};
+ show(0);dr.classList.add("on");dim.classList.add("on");document.body.style.overflow="hidden"}
+function closeD(){dr.classList.remove("on");dim.classList.remove("on");document.body.style.overflow=""}
+document.getElementById("x").onclick=closeD;dim.onclick=closeD;
+addEventListener("keydown",e=>{if(e.key=="Escape")closeD()});
+
+function start(items){queue=items.map(it=>({...it,o:it.o&&it.o!==A?shuf(it.o):it.o}));total=queue.length;wrong=0;show()}
+const norm=s=>(" "+s.toLowerCase().replace(/[’`]/g,"'").replace(/[.!?]/g,"").replace(/\s+/g," ").trim()+" ")
+ .replace(/ cannot /g," can't ").replace(/ can not /g," can't ").replace(/ (have|has|do|does|is|are|should|must|was|were) not /g,(m,a)=>` ${a}n't `).replace(/ —|–/g," -").trim();
+function show(){const d=document.getElementById("dr0");if(!d)return;
+ if(!queue.length){
+  if(!cur.final){st[cur.id+setIdx]=1;save()}
+  const sets=setsOf(cur),nx=cur.final?-1:sets.findIndex((x,i)=>i>setIdx&&!st[cur.id+i]);
+  d.innerHTML=`<div class="done"><div class="big">${wrong?"👍":"🎉"}</div><h3>Всё верно!</h3><p>${wrong?`По пути ошибок: ${wrong}. Пройди ещё раз, чтобы без ошибок.`:"Без единой ошибки."}</p><div class="btns">${nx>=0?`<button class="go" id="nx">Следующее упражнение</button>`:""}<button class="go ${nx>=0?"ghost":""}" id="ag">Ещё раз</button><button class="go ghost" id="hm">Ко всем темам</button></div></div>`;
+  if(nx>=0)document.getElementById("nx").onclick=()=>{setIdx=nx;topic();scrollTo(0,0)};
+  document.getElementById("ag").onclick=()=>{topic()};document.getElementById("hm").onclick=home;return}
+ const it=queue[0],left=queue.length;
+ d.innerHTML=`<div class="meta"><span>Готово ${total-left} из ${total}</span><span>${wrong?`ошибок: ${wrong}`:""}</span></div><div class="bar"><i style="width:${(total-left)/total*100}%"></i></div>
+ <div class="q">${it.q.replace(/___/g,'<span class="gap"></span>')}</div>
+ ${it.o?`<div class="opts">${it.o.map(o=>`<button>${o}</button>`).join("")}</div>`:`<form class="inp"><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Впиши ответ"><button class="go">Проверить</button></form>`}
+ <div class="fb" id="fb"></div>${it.o?"":`<p class="hint" style="margin-top:10px">Если ничего не нужно — поставь «-».</p>`}`;
+ const fb=document.getElementById("fb");let ans=false;
+ const verdict=ok=>{ans=true;
+  if(ok){fb.className="fb ok";fb.innerHTML=`<b>Верно.</b> ${it.x||""}`;queue.shift();setTimeout(show,it.o?850:1000)}
+  else{wrong++;const right=it.o?it.a:it.a[0];fb.className="fb no";fb.innerHTML=`<b>Неверно.</b> Правильно: <b>${right}</b><br>${it.x||""}<button class="go" id="nb">Дальше</button>`;queue.push(queue.shift());const nb=document.getElementById("nb");nb.onclick=show;nb.focus({preventScroll:true})}};
+ if(it.o)d.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||ans)return;const ok=b.textContent===it.a;b.classList.add(ok?"good":"bad");if(!ok)[...d.querySelectorAll(".opts button")].find(x=>x.textContent===it.a).classList.add("good");verdict(ok)};
+ else{const f=d.querySelector("form"),i=document.getElementById("inp");if(matchMedia("(min-width:700px)").matches)i.focus();
+  f.onsubmit=e=>{e.preventDefault();if(ans)return;const v=norm(i.value);if(!v)return;i.blur();verdict(it.a.some(a=>norm(a)===v))}}
+}
+home();
+}
+</script>
+</body>
+</html>
