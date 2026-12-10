@@ -1,0 +1,46 @@
+{
+  "name": "MoziHelper — линейная алгебра",
+  "short_name": "MoziHelper",
+  "description": "Справочник по линейной алгебре и аналитической геометрии.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0d",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "2 семестр",
+      "url": "./algebra-sem2.html"
+    },
+    {
+      "name": "1 семестр",
+      "url": "./algebra-sem1.html"
+    }
+  ],
+  "theme_color": "#0b0b0d",
+  "id": "./"
+}

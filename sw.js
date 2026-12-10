@@ -1,12 +1,20 @@
-/* MoziHelper — офлайн-режим.
-   Страницы (HTML) берём СНАЧАЛА ИЗ СЕТИ и лишь при её отсутствии из кэша:
-   при cache-first обновлённый сайт не доезжал до тех, кто уже заходил.
-   Всё остальное (шрифты, PDF, MathJax, иконки) — сначала из кэша, это неизменяемые файлы. */
-const CACHE = 'mozi-v143';
+/* MoziHelper — офлайн-режим и скорость.
+   Страницы (HTML) отдаём СРАЗУ ИЗ КЭША — переход между страницами мгновенный,
+   без ожидания сети; свежая копия тихо подкачивается, если кэш старше 10 минут.
+   Новые версии сайта приезжают с новым sw.js: при установке он заново кладёт
+   все страницы в кэш (минуя HTTP-кэш), старый кэш удаляется, а баннер
+   «Доступно обновление» предлагает перезагрузить страницу.
+   Остальное (скрипты, шрифты, PDF, MathJax, иконки) — только из кэша, без
+   повторных скачиваний: эти файлы обновляются вместе с версией кэша. */
+const CACHE = 'mozi-v147';
 const FILES = 'mozi-files';   /* материалы, сохранённые пользователем: не чистится при обновлениях */
 const SHELL = [
   './',
   './index.html',
+  './mozi-dc.js',
+  './mozi-app.js',
+  './cards-sem1.js',
+  './cards-sem2.js',
   './algebra-sem1.html',
   './quiz-sem1.js',
   './quiz-sem2.js',
@@ -66,15 +74,22 @@ self.addEventListener('fetch', function(e){
 
   if (isPage) {
     e.respondWith(
-      fetch(req).then(function(res){
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put(req, copy).catch(function(){}); });
-        }
-        return res;
-      }).catch(function(){
-        return caches.match(req).then(function(hit){
-          return hit || caches.match('./index.html');
+      caches.open(CACHE).then(function(c){
+        return c.match(req, { ignoreSearch: true }).then(function(hit){
+          function net(){
+            return fetch(req).then(function(res){
+              if (res && res.ok) c.put(req, res.clone()).catch(function(){});
+              return res;
+            });
+          }
+          if (hit) {
+            var age = Date.now() - (Date.parse(hit.headers.get('date') || '') || 0);
+            if (age > 10 * 60 * 1000) e.waitUntil(net().catch(function(){}));
+            return hit;
+          }
+          return net().catch(function(){
+            return c.match('./index.html');
+          });
         });
       })
     );
@@ -89,11 +104,11 @@ self.addEventListener('fetch', function(e){
         if (saved) return saved;
         return caches.open(CACHE).then(function(c){
           return c.match(req).then(function(hit){
-            var net = fetch(req).then(function(res){
+            if (hit) return hit;
+            return fetch(req).then(function(res){
               if (res && (res.ok || res.type === 'opaque')) c.put(req, res.clone()).catch(function(){});
               return res;
-            }).catch(function(){ return hit; });
-            return hit || net;
+            });
           });
         });
       });
